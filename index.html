@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VaBien Akademi - A1 unite 6 (60 Soru)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap');
+  :root{--gold:#d4af37;--gold-dim:rgba(212,175,55,0.15);--bg-dark:#0f1923;--bg-mid:#1a2a3a;--bg-card:rgba(255,255,255,0.04);--text:#e8e6e1;--text-dim:rgba(232,230,225,0.5);--green:#66bb6a;--red:#ef5350;--blue:#42a5f5;--orange:#ffa726;--purple:#ab47bc;--teal:#26a69a;--pink:#ec407a;--cyan:#26c6da;--lime:#c0ca33;--amber:#ffb300}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito',sans-serif;background:linear-gradient(160deg,var(--bg-dark) 0%,var(--bg-mid) 40%,#1e3348 100%);color:var(--text);min-height:100vh;padding-bottom:40px}
+  .header{background:linear-gradient(135deg,var(--gold-dim),rgba(212,175,55,0.05));border-bottom:1px solid rgba(212,175,55,0.2);padding:16px 20px;position:sticky;top:0;z-index:50;backdrop-filter:blur(20px)}
+  .header-inner{max-width:850px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .logo-area{display:flex;align-items:center;gap:12px}
+  .logo-icon{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#b8962e);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--bg-mid);font-family:'Playfair Display',serif}
+  .logo-text h1{font-family:'Playfair Display',serif;font-size:20px;font-weight:800;color:var(--gold);letter-spacing:1px}
+  .logo-text p{font-size:11px;color:rgba(212,175,55,0.6);letter-spacing:2px;text-transform:uppercase}
+  .timer-box{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:8px 16px;border-radius:10px;font-size:18px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .timer-box.warning{color:var(--orange);border-color:rgba(255,167,38,0.3)}
+  .timer-box.danger{color:var(--red);border-color:rgba(239,83,80,0.3);animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .container{max-width:850px;margin:0 auto;padding:20px 16px}
+  .start-screen{text-align:center;padding:40px 20px;animation:fadeIn .5s ease}
+  .start-screen h2{font-family:'Playfair Display',serif;color:var(--gold);font-size:26px;margin-bottom:12px}
+  .start-screen p{color:var(--text-dim);font-size:15px;margin-bottom:8px}
+  .start-topics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-width:650px;margin:20px auto;text-align:left}
+  @media(max-width:600px){.start-topics{grid-template-columns:1fr 1fr}}
+  .st-item{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .st-item .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .start-btn{margin-top:28px;padding:16px 48px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--gold),#b8962e);color:var(--bg-mid);font-size:18px;font-weight:800;font-family:'Nunito',sans-serif;cursor:pointer;transition:transform .2s;letter-spacing:1px}
+  .start-btn:hover{transform:scale(1.04)}
+  .topic-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;padding:14px 16px;background:var(--bg-card);border:1px solid rgba(255,255,255,0.06);border-radius:14px}
+  .topic-tag{padding:4px 10px;border-radius:7px;font-size:10px;font-weight:700;letter-spacing:.4px;cursor:pointer;transition:all .2s}
+  .topic-tag:hover{transform:scale(1.05)}
+  .progress-wrapper{margin-bottom:20px}
+  .progress-info{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px;color:var(--text-dim)}
+  .progress-bar{height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),#b8962e);transition:width .4s ease}
+  /* Reading passage */
+  .reading-box{background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.15);border-radius:16px;padding:24px;margin-bottom:20px;animation:fadeIn .4s ease}
+  .reading-box h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:17px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .reading-box .passage{font-size:15px;line-height:1.8;color:rgba(232,230,225,0.85);padding:16px;background:rgba(255,255,255,0.03);border-radius:12px;border-left:4px solid rgba(212,175,55,0.3);margin-bottom:8px}
+  .reading-box .passage em{color:var(--gold);font-style:normal;font-weight:700}
+  .reading-label{display:inline-block;padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(212,175,55,0.15);color:var(--gold);margin-bottom:12px;letter-spacing:.5px}
+  /* Section divider */
+  .section-divider{text-align:center;padding:20px 0;margin:12px 0}
+  .section-divider .line{height:1px;background:linear-gradient(90deg,transparent,rgba(212,175,55,0.3),transparent);margin-bottom:12px}
+  .section-divider span{font-size:12px;color:var(--text-dim);letter-spacing:2px;text-transform:uppercase;font-weight:700}
+  /* Question */
+  .question-card{background:var(--bg-card);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:22px;margin-bottom:14px;transition:all .3s ease;animation:fadeIn .4s ease}
+  .question-card.correct{border-color:rgba(102,187,106,0.4);background:rgba(102,187,106,0.06)}
+  .question-card.wrong{border-color:rgba(239,83,80,0.4);background:rgba(239,83,80,0.06)}
+  .q-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .q-number{width:30px;height:30px;border-radius:8px;background:var(--gold-dim);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;flex-shrink:0}
+  .q-topic{font-size:9px;font-weight:700;padding:3px 8px;border-radius:5px;text-transform:uppercase;letter-spacing:.4px}
+  .q-ctx{font-size:12px;color:var(--text-dim);margin-bottom:10px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:7px;border-left:3px solid rgba(212,175,55,0.25);line-height:1.5}
+  .q-text{font-size:15px;font-weight:600;line-height:1.6;margin-bottom:14px}
+  .q-text em{color:var(--gold);font-style:normal;font-weight:800}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media(max-width:500px){.options{grid-template-columns:1fr}}
+  .opt-btn{padding:11px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:var(--text);font-size:13px;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;transition:all .2s;text-align:left}
+  .opt-btn:hover:not(:disabled){border-color:rgba(212,175,55,0.4);background:rgba(212,175,55,0.08)}
+  .opt-btn:disabled{cursor:default}
+  .opt-btn.correct-answer{border-color:rgba(102,187,106,0.6);background:rgba(102,187,106,0.12);color:var(--green)}
+  .opt-btn.wrong-answer{border-color:rgba(239,83,80,0.6);background:rgba(239,83,80,0.12);color:var(--red);text-decoration:line-through}
+  .explanation{margin-top:12px;padding:10px 14px;border-radius:10px;font-size:12px;line-height:1.6;animation:fadeIn .3s ease}
+  .explanation.correct-exp{background:rgba(102,187,106,0.08);border:1px solid rgba(102,187,106,0.2);color:rgba(102,187,106,0.9)}
+  .explanation.wrong-exp{background:rgba(239,83,80,0.08);border:1px solid rgba(239,83,80,0.2);color:rgba(239,83,80,0.9)}
+  .explanation strong{color:var(--text)}
+  .results-card{background:var(--bg-card);border:1px solid rgba(212,175,55,0.2);border-radius:20px;padding:40px 30px;text-align:center;animation:fadeIn .5s ease}
+  .score-circle{width:140px;height:140px;border-radius:50%;border:6px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 24px}
+  .score-circle .score-num{font-family:'Playfair Display',serif;font-size:42px;font-weight:800;color:var(--gold)}
+  .score-circle .score-total{font-size:14px;color:var(--text-dim)}
+  .results-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+  .stat-item{background:rgba(255,255,255,0.04);border-radius:12px;padding:16px 12px}
+  .stat-item .stat-val{font-size:24px;font-weight:800;font-family:'Playfair Display',serif}
+  .stat-item .stat-label{font-size:11px;color:var(--text-dim);margin-top:4px}
+  .topic-breakdown{text-align:left;margin-top:24px;padding:20px;background:rgba(255,255,255,0.03);border-radius:14px;border:1px solid rgba(255,255,255,0.06)}
+  .topic-breakdown h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:16px;margin-bottom:16px}
+  .topic-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .topic-row .t-name{flex:1;font-size:12px;font-weight:600}
+  .topic-row .t-score{font-size:12px;font-weight:700;min-width:45px;text-align:right}
+  .topic-row .t-bar{width:80px;height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+  .topic-row .t-bar-fill{height:100%;border-radius:3px;transition:width .5s ease}
+  .btn-restart{margin-top:24px;padding:14px 40px;border-radius:12px;border:none;background:linear-gradient(135deg,var(--gold),#b8962e);color:var(--bg-mid);font-size:16px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:transform .2s}
+  .btn-restart:hover{transform:scale(1.03)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+    <body> <center>
+        <img src="logolar/vabienlogo.png" alt=""
+        height="250" width="400">
+    </body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">V</div>
+      <div class="logo-text">
+        <h1>VaBien Akademi</h1>
+        <p>A1 Ünite 6 Test — 60 Soru</p>
+      </div>
+    </div>
+    <div class="timer-box" id="timer">⏱ 45:00</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="start-screen" id="startScreen">
+    <div style="font-size:64px;margin-bottom:16px">📖</div>
+    <h2>A1 Ünite 6 Bölüm Sonu Testi </h2>
+    <p>Bu test 11 farklı konudan <strong>60 soru</strong> ve <strong>2 okuma parçası</strong> içermektedir.</p>
+    <div class="start-topics">
+      <div class="st-item"><div class="dot" style="background:#ec407a"></div>La Hora</div>
+      <div class="st-item"><div class="dot" style="background:#42a5f5"></div>Verbos Reflexivos</div>
+      <div class="st-item"><div class="dot" style="background:#26a69a"></div>O→UE Fiiller</div>
+      <div class="st-item"><div class="dot" style="background:#ab47bc"></div>E→IE Fiiller</div>
+      <div class="st-item"><div class="dot" style="background:#26c6da"></div>E→I Fiiller</div>
+      <div class="st-item"><div class="dot" style="background:#ffb300"></div>1ª Persona İrreg.</div>
+      <div class="st-item"><div class="dot" style="background:#c0ca33"></div>Secuenciar Acciones</div>
+      <div class="st-item"><div class="dot" style="background:#ef5350"></div>Días de la Semana</div>
+      <div class="st-item"><div class="dot" style="background:#ffa726"></div>Expresar Frecuencia</div>
+      <div class="st-item"><div class="dot" style="background:#66bb6a"></div>Preposiciones</div>
+      <div class="st-item"><div class="dot" style="background:#d4af37"></div>Okuma Anlama (×2)</div>
+    </div>
+    <p style="margin-top:20px;font-size:13px;color:rgba(232,230,225,0.35)">Süre: 45 dakika &nbsp;•&nbsp; Sorular rastgele sıralanır (okuma parçaları hariç)</p>
+    <button class="start-btn" onclick="startTest()">Teste Başla →</button>
+  </div>
+
+  <div id="testArea" class="hidden">
+    <div class="topic-bar" id="topicBar"></div>
+    <div class="progress-wrapper">
+      <div class="progress-info">
+        <span id="progressText">0 / 60</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+    </div>
+    <div id="questionsContainer"></div>
+    <button class="btn-restart" id="finishBtn" onclick="finishTest()" style="display:none;width:100%;margin-top:20px">📊 Testi Bitir ve Sonuçları Gör</button>
+  </div>
+
+  <div id="resultsArea" class="hidden"></div>
+</div>
+
+<script>
+const T={
+  hora:{name:"La Hora",color:"#ec407a",bg:"rgba(236,64,122,0.12)"},
+  refl:{name:"Verbos Reflexivos",color:"#42a5f5",bg:"rgba(66,165,245,0.12)"},
+  oue:{name:"O→UE Fiiller",color:"#26a69a",bg:"rgba(38,166,154,0.12)"},
+  eie:{name:"E→IE Fiiller",color:"#ab47bc",bg:"rgba(171,71,188,0.12)"},
+  ei:{name:"E→I Fiiller",color:"#26c6da",bg:"rgba(38,198,218,0.12)"},
+  irreg:{name:"1ª Persona İrreg.",color:"#ffb300",bg:"rgba(255,179,0,0.12)"},
+  sec:{name:"Secuenciar",color:"#c0ca33",bg:"rgba(192,202,51,0.12)"},
+  dia:{name:"Días / Situar",color:"#ef5350",bg:"rgba(239,83,80,0.12)"},
+  frec:{name:"Frecuencia",color:"#ffa726",bg:"rgba(255,167,38,0.12)"},
+  prep:{name:"Preposiciones",color:"#66bb6a",bg:"rgba(102,187,106,0.12)"},
+  lect:{name:"Okuma Anlama",color:"#d4af37",bg:"rgba(212,175,55,0.12)"}
+};
+
+// Reading passage 1: Advent (beginning)
+const reading1={
+  title:"📖 Okuma Parçası 1: Un día muy especial para mí",
+  passage:`Es el primer domingo de Adviento, cuatro semanas antes de Navidad. <em>Por la mañana</em> nos levantamos pronto, desayunamos y, después, preparamos <em>Plätzchen</em>, unas galletas típicas de Navidad. Luego, salimos a pasear para ver los mercadillos navideños (hay muchos). Allí compramos regalos, adornos y tomamos chocolate o vino caliente. <em>Por la tarde</em> comemos los Plätzchen y adornamos la casa con figuras y luces. Luego, cenamos todos juntos. Me gusta porque estoy con toda mi familia y porque ese día, para mí, empieza la Navidad.`
+};
+
+// Reading passage 2: Email (end)
+const reading2={
+  title:"📖 Okuma Parçası 2: Un correo electrónico",
+  passage:`Hola:<br>Antes de tomar una decisión, te tengo que hacer algunas preguntas para conocer tus horarios y tus hábitos. ¿Me puedes contar cómo es <em>un día normal</em> para ti? ¿Qué haces normalmente en el piso? ¿Comes y cenas siempre en casa? Perdón por hacerte tantas preguntas, pero es que para mí es importante <em>conocerte</em> un poco. Ah… y podemos vernos también. ¿Qué te parece <em>el jueves por la tarde</em>?`
+};
+
+// Questions for reading 1 (IDs 1-5, shown at beginning)
+const lectQ1=[
+  {id:1,topic:"lect",text:"Metne göre, Advent Pazarı Noel'den kaç hafta öncedir?",options:["İki hafta","Üç hafta","Dört hafta","Beş hafta"],answer:2,exp:"Metinde belirtiliyor: <strong>cuatro semanas antes de Navidad</strong> (Noel'den dört hafta önce)."},
+  {id:2,topic:"lect",text:"\"Plätzchen\" nedir?",options:["Bir tür çikolata","Noel'e özgü kurabiyeler","Sıcak şarap","Noel süsü"],answer:1,exp:"Metinde açıklanıyor: Plätzchen = <strong>unas galletas típicas de Navidad</strong> (Noel'e özgü kurabiyeler)."},
+  {id:3,topic:"lect",text:"Sabah Plätzchen hazırladıktan sonra ne yapıyorlar?",options:["Eve dönüyorlar","Yemek yiyorlar","Noel pazarlarını gezmeye çıkıyorlar","Uyuyorlar"],answer:2,exp:"Metinde: después, preparamos Plätzchen. <strong>Luego, salimos a pasear para ver los mercadillos navideños</strong>."},
+  {id:4,topic:"lect",text:"Yazar bu günü neden seviyor?",options:["Hediye aldığı için","Ailesiyle birlikte olduğu ve Noel'in başladığını hissettiği için","Okula gitmediği için","Çikolata yediği için"],answer:1,exp:"Metinde: Me gusta <strong>porque estoy con toda mi familia y porque ese día empieza la Navidad</strong>."},
+  {id:5,topic:"lect",text:"Öğleden sonra (por la tarde) ne yapıyorlar?",options:["Pazara gidiyorlar","Plätzchen yiyorlar ve evi süslüyorlar","Uyuyorlar","Hediye alıyorlar"],answer:1,exp:"Metinde: Por la tarde <strong>comemos los Plätzchen y adornamos la casa</strong> con figuras y luces."}
+];
+
+// Questions for reading 2 (IDs 56-60, shown at end)
+const lectQ2=[
+  {id:56,topic:"lect",text:"E-postayı yazan kişi neden soru soruyor?",options:["Ev ödevini yapmak için","Karşısındaki kişiyi biraz tanımak istediği için","İş görüşmesi yaptığı için","Dil öğrenmek istediği için"],answer:1,exp:"Metinde: <strong>para mí es importante conocerte un poco</strong> (benim için seni biraz tanımak önemli)."},
+  {id:57,topic:"lect",text:"E-postayı yazan kişi ne hakkında bilgi edinmek istiyor?",options:["Karşısındaki kişinin saatleri ve alışkanlıkları","Karşısındaki kişinin ailesi","Yemek tarifleri","Tatil planları"],answer:0,exp:"Metinde: para conocer <strong>tus horarios y tus hábitos</strong> (saatlerini ve alışkanlıklarını öğrenmek için)."},
+  {id:58,topic:"lect",text:"\"¿Comes y cenas siempre en casa?\" ne anlama gelir?",options:["Evde her zaman uyur musun?","Evde her zaman yemek ve akşam yemeği yer misin?","Her zaman evde misin?","Evde spor yapar mısın?"],answer:1,exp:"<strong>Comer</strong> = yemek yemek (öğle), <strong>cenar</strong> = akşam yemeği yemek. Siempre en casa = her zaman evde."},
+  {id:59,topic:"lect",text:"Buluşma için hangi gün ve zaman dilimi öneriliyor?",options:["Pazartesi sabahı","Cuma akşamı","Perşembe öğleden sonra","Cumartesi öğlen"],answer:2,exp:"Metinde: ¿Qué te parece <strong>el jueves por la tarde</strong>? (Perşembe öğleden sonra nasıl olur?)"},
+  {id:60,topic:"lect",text:"\"Antes de tomar una decisión\" ne anlama gelir?",options:["Bir karar verdikten sonra","Bir karar vermeden önce","Bir karar verirken","Karar vermek yerine"],answer:1,exp:"<strong>Antes de</strong> = -meden önce. Antes de tomar una decisión = bir karar vermeden önce."}
+];
+
+// Main grammar questions (IDs 6-55) — shuffled
+const grammarQ=[
+  // LA HORA (6-11)
+  {id:6,topic:"hora",text:"Saat 1:00 nasıl söylenir?",options:["Son las una","Es la una en punto","Son la una","Es las una en punto"],answer:1,exp:"Saat 1 için tekil form kullanılır: <strong>Es la una en punto</strong>. Diğer saatler için \"Son las...\" kullanılır."},
+  {id:7,topic:"hora",text:"Saat 4:15 nasıl söylenir?",options:["Son las cuatro y media","Son las cuatro y cuarto","Son las cuatro menos cuarto","Es la cuatro y cuarto"],answer:1,exp:"15 dakika = <strong>y cuarto</strong> (çeyrek geçe). Son las cuatro <strong>y cuarto</strong>."},
+  {id:8,topic:"hora",text:"Saat 6:30 nasıl söylenir?",options:["Son las seis y cuarto","Son las seis menos media","Son las seis y media","Es la seis y media"],answer:2,exp:"30 dakika = <strong>y media</strong> (buçuk). Son las seis <strong>y media</strong>."},
+  {id:9,topic:"hora",text:"Saat 7:45 (8'e çeyrek kala) nasıl söylenir?",options:["Son las siete y cuarto","Son las ocho menos cuarto","Son las siete menos cuarto","Son las ocho y cuarto"],answer:1,exp:"\"Kala\" için <strong>menos</strong> kullanılır. 8'e çeyrek kala = Son las ocho <strong>menos cuarto</strong>."},
+  {id:10,topic:"hora",text:"\"¿A qué hora llega el avión?\" sorusu ne sorar?",options:["Uçak nereye gidiyor?","Uçak saat kaçta varıyor?","Uçak ne zaman kalkıyor?","Kaç uçak var?"],answer:1,exp:"<strong>¿A qué hora...?</strong> = Saat kaçta...? Bir etkinliğin saatini sormak için kullanılır."},
+  {id:11,topic:"hora",text:"\"A las seis de la mañana\" ne demektir?",options:["Akşam altıda","Sabah altıda","Öğlen altıda","Gece altıda"],answer:1,exp:"<strong>De la mañana</strong> = sabah. A las seis de la mañana = sabah altıda."},
+
+  // VERBOS REFLEXIVOS (12-18)
+  {id:12,topic:"refl",text:"(Yo) <em>______</em> a las siete.",ctx:"levantarse = kalkmak",options:["me levanto","se levanto","te levanto","me levanta"],answer:0,exp:"\"Levantarse\" yo için: <strong>me levanto</strong>. Dönüşlü zamir \"me\" + fiil çekimi."},
+  {id:13,topic:"refl",text:"(Ella) <em>______</em> antes de desayunar.",ctx:"ducharse = duş almak",options:["me ducha","te ducha","se ducha","se duchan"],answer:2,exp:"Ella için: <strong>se ducha</strong>. 3. tekil şahıs dönüşlü zamiri \"se\"dir."},
+  {id:14,topic:"refl",text:"(Nosotros) <em>______</em> los dientes después de comer.",ctx:"lavarse los dientes = dişlerini fırçalamak",options:["os laváis","se lavan","nos lavamos","me lavo"],answer:2,exp:"Nosotros için: <strong>nos lavamos</strong>."},
+  {id:15,topic:"refl",text:"(Tú) <em>______</em> a las once de la noche.",ctx:"acostarse = yatmak (O→UE)",options:["te acostas","te acuestas","se acuestas","me acuesto"],answer:1,exp:"\"Acostarse\" O→UE değişimli dönüşlü fiil. Tú: <strong>te acuestas</strong>."},
+  {id:16,topic:"refl",text:"(Vosotros) <em>______</em> siempre tarde.",ctx:"despertarse = uyanmak (E→IE)",options:["se despertáis","nos despertamos","os despertáis","te despiertas"],answer:2,exp:"Vosotros için: <strong>os despertáis</strong>. Vosotros'ta kök değişimi olmaz."},
+  {id:17,topic:"refl",text:"Santiago <em>______</em> a las 8:10.",ctx:"Rutini: 08:10'da duş alıyor.",options:["se levanta","se baña","se ducha","se viste"],answer:2,exp:"Görselde Santiago 08:10'da duş alıyor: <strong>se ducha</strong>."},
+  {id:18,topic:"refl",text:"\"Me ducho siempre <em>______</em> desayunar.\" ",ctx:"Kahvaltıdan önce duş alırım.",options:["después de","antes de","luego de","primero"],answer:1,exp:"\"Önce\" = <strong>antes de</strong> + mastar fiil. Antes de desayunar = kahvaltıdan önce."},
+
+  // O→UE (19-24)
+  {id:19,topic:"oue",text:"(Yo) <em>______</em> a casa a las seis.",ctx:"volver = geri dönmek",options:["volvo","vuelvo","vuolvo","volveo"],answer:1,exp:"\"Volver\" O→UE: yo <strong>vuelvo</strong>. Nosotros/vosotros'ta değişim olmaz: volvemos."},
+  {id:20,topic:"oue",text:"(Ellos) <em>______</em> a las dos en la cafetería.",ctx:"almorzar = öğle yemeği yemek",options:["almorzan","almorzamos","almuerzan","almuezan"],answer:2,exp:"\"Almorzar\" O→UE: ellos <strong>almuerzan</strong>."},
+  {id:21,topic:"oue",text:"(Tú) <em>______</em> ocho horas cada noche.",ctx:"dormir = uyumak",options:["dormes","duermes","duermos","durmes"],answer:1,exp:"\"Dormir\" O→UE: tú <strong>duermes</strong>. (Yo duermo, nosotros dormimos)"},
+  {id:22,topic:"oue",text:"(Nosotros) <em>______</em> a las 7 de la mañana.",ctx:"volver = geri dönmek",options:["vuelvemos","volvemos","volvamos","vuelvimos"],answer:1,exp:"Nosotros'ta kök değişimi <strong>olmaz</strong>: <strong>volvemos</strong>."},
+  {id:23,topic:"oue",text:"(Yo) me <em>______</em> a las once.",ctx:"acostarse = yatmak",options:["acosto","acuesto","acuesten","acuesta"],answer:1,exp:"\"Acostarse\" O→UE: yo me <strong>acuesto</strong>."},
+  {id:24,topic:"oue",text:"(Ella) <em>______</em> ir al cine.",ctx:"poder = yapabilmek",options:["pode","puede","pueda","pude"],answer:1,exp:"\"Poder\" O→UE: ella <strong>puede</strong>."},
+
+  // E→IE (25-30)
+  {id:25,topic:"eie",text:"(Yo) <em>______</em> a trabajar a las nueve.",ctx:"empezar = başlamak",options:["empiezo","empezo","empezamos","empiezan"],answer:0,exp:"\"Empezar\" E→IE: yo <strong>empiezo</strong>."},
+  {id:26,topic:"eie",text:"Las clases <em>______</em> a las diez.",ctx:"empezar → 3. çoğul",options:["empiezan","empezamos","empieza","empiezo"],answer:0,exp:"3. çoğul: <strong>empiezan</strong>. (E→IE değişimi devam eder)"},
+  {id:27,topic:"eie",text:"(Tú) <em>______</em> el café o el té?",ctx:"preferir = tercih etmek",options:["prefieres","preferes","preferís","prefires"],answer:0,exp:"\"Preferir\" E→IE: tú <strong>prefieres</strong>."},
+  {id:28,topic:"eie",text:"(Nosotros) <em>______</em> levantarnos temprano.",ctx:"preferir → nosotros",options:["preferemos","prefierimos","preferimos","prefieremos"],answer:2,exp:"Nosotros'ta kök değişimi <strong>olmaz</strong>: <strong>preferimos</strong>."},
+  {id:29,topic:"eie",text:"(Ellos) <em>______</em> el tren de las ocho.",ctx:"preferir → 3. çoğul",options:["prefieren","preferen","prefieremos","prefieres"],answer:0,exp:"3. çoğul: <strong>prefieren</strong>. (E→IE)"},
+  {id:30,topic:"eie",text:"(Él) se <em>______</em> muy temprano.",ctx:"despertarse = uyanmak (E→IE)",options:["despierta","desperta","desparta","despierte"],answer:0,exp:"\"Despertarse\" E→IE: él se <strong>despierta</strong>."},
+
+  // E→I (31-35)
+  {id:31,topic:"ei",text:"(Yo) me <em>______</em> rápido por la mañana.",ctx:"vestirse = giyinmek (E→I)",options:["vesto","visto","vesto","viesto"],answer:1,exp:"\"Vestirse\" E→I: yo me <strong>visto</strong>. (E harfi I'ye dönüşür)"},
+  {id:32,topic:"ei",text:"(Tú) te <em>______</em> con ropa elegante.",ctx:"vestirse → tú",options:["vistes","vestes","vistos","vestas"],answer:0,exp:"Tú: te <strong>vistes</strong>. (E→I)"},
+  {id:33,topic:"ei",text:"(Ellos) se <em>______</em> antes de salir.",ctx:"vestirse → 3. çoğul",options:["vesten","visten","viesten","vestemos"],answer:1,exp:"3. çoğul: se <strong>visten</strong>. (E→I)"},
+  {id:34,topic:"ei",text:"(Nosotros) nos <em>______</em> de manera informal.",ctx:"vestirse → nosotros",options:["vistimos","vestimos","viestimos","vestemos"],answer:1,exp:"Nosotros'ta E→I değişimi <strong>olmaz</strong>: nos <strong>vestimos</strong>."},
+  {id:35,topic:"ei",text:"(Yo) siempre <em>______</em> un café después de comer.",ctx:"pedir = istemek/sipariş etmek (E→I)",options:["pedo","pido","pedo","piedo"],answer:1,exp:"\"Pedir\" E→I: yo <strong>pido</strong>."},
+
+  // 1ª PERSONA IRREGULAR (36-40)
+  {id:36,topic:"irreg",text:"(Yo) <em>______</em> de casa a las ocho.",ctx:"salir = çıkmak → yo = ?",options:["salo","salgo","salío","saldo"],answer:1,exp:"\"Salir\" 1. tekil şahısta düzensiz: yo <strong>salgo</strong>. Diğer şahıslar düzenli: sales, sale..."},
+  {id:37,topic:"irreg",text:"(Yo) <em>______</em> la cama todas las mañanas.",ctx:"hacer = yapmak → yo = ?",options:["haco","hago","hazo","hacio"],answer:1,exp:"\"Hacer\" 1. tekil şahısta düzensiz: yo <strong>hago</strong>."},
+  {id:38,topic:"irreg",text:"(Yo) <em>______</em> la mesa antes de cenar.",ctx:"poner = koymak → yo = ?",options:["pono","pongo","ponyo","poño"],answer:1,exp:"\"Poner\" 1. tekil şahısta düzensiz: yo <strong>pongo</strong>. Poner la mesa = sofrayı kurmak."},
+  {id:39,topic:"irreg",text:"\"Tengo\" fiilinin mastar hali (infinitivo) nedir?",options:["tengo","tenir","tener","tenir"],answer:2,exp:"Tengo → mastar hali: <strong>tener</strong> (sahip olmak). Yo tengo, tú tienes, él tiene..."},
+  {id:40,topic:"irreg",text:"\"Salgo, hago, pongo\" — Bu fiillerin ortak özelliği nedir?",options:["Hepsi O→UE değişimi gösterir","Sadece yo formunda düzensizdir (-go eki)","Tüm şahıslarda düzensizdir","Hepsi dönüşlü fiildir"],answer:1,exp:"Bu fiillerin ortak özelliği: sadece <strong>1. tekil şahıs (yo)</strong> formunda <strong>-go</strong> ekiyle düzensiz olmasıdır. Diğer şahıslar düzenli çekimlenir."},
+
+  // SECUENCIAR ACCIONES (41-44)
+  {id:41,topic:"sec",text:"Yo, <em>______</em>, desayuno y, después, me ducho.",ctx:"Sıralama: önce → sonra → daha sonra",options:["luego","después","primero","antes de"],answer:2,exp:"Sıralama ifadesi: <strong>Primero</strong> (önce), después (sonra), luego (daha sonra)."},
+  {id:42,topic:"sec",text:"Me lavo los dientes <em>______</em> comer.",ctx:"Yemek yedikten sonra dişlerimi fırçalarım.",options:["antes de","primero","después de","luego de"],answer:2,exp:"\"Sonra\" = <strong>después de</strong> + mastar fiil. Después de comer = yemekten sonra."},
+  {id:43,topic:"sec",text:"Desayunamos y, <em>______</em>, preparamos Plätzchen.",ctx:"Kahvaltı ediyoruz ve sonra Plätzchen hazırlıyoruz.",options:["primero","antes de","después","antes"],answer:2,exp:"Cümle içinde bağlaç olarak: y, <strong>después</strong>, ... = ve sonra..."},
+  {id:44,topic:"sec",text:"\"<em>______</em>, salimos a pasear para ver los mercadillos.\"",ctx:"Sonra/Daha sonra pazarlara gezmeye çıkıyoruz.",options:["Primero","Antes de","Después de","Luego"],answer:3,exp:"<strong>Luego</strong> = daha sonra, ardından. Cümle başında zaman sıralama ifadesi olarak kullanılır."},
+
+  // DÍAS DE LA SEMANA & SITUAR EN EL DÍA (45-49)
+  {id:45,topic:"dia",text:"\"¿Cuándo llegas?\" — \"<em>______</em> viernes a las siete.\"",ctx:"Belirli bir günden bahsediyoruz.",options:["Los","La","El","En"],answer:2,exp:"Belirli bir gün için tekil tanımlık kullanılır: <strong>El</strong> viernes (bu Cuma)."},
+  {id:46,topic:"dia",text:"\"¿Qué haces <em>______</em> domingos?\"",ctx:"Her Pazar ne yaparsın? (alışkanlık)",options:["el","la","los","en los"],answer:2,exp:"Alışkanlıktan bahsederken çoğul tanımlık: <strong>Los</strong> domingos (her Pazar)."},
+  {id:47,topic:"dia",text:"\"¿Sabes qué día es hoy?\" — \"Hoy? <em>______</em> Lunes.\"",ctx:"Bugün hangi gün?",options:["El","Los","Es","(Ø)"],answer:3,exp:"Hangi gün olduğunu söylerken tanımlık <strong>kullanılmaz</strong>: Hoy? Lunes. (Tanımlıksız)"},
+  {id:48,topic:"dia",text:"\"<em>______</em> voy a la universidad y, <em>______</em>, trabajo en un bar.\"",ctx:"Sabah → öğleden sonra",options:["Por la tarde / por la mañana","Por la mañana / por la tarde","Al mediodía / por la noche","Por la noche / por la mañana"],answer:1,exp:"<strong>Por la mañana</strong> = sabah, <strong>por la tarde</strong> = öğleden sonra. Günün bölümlerini belirtir."},
+  {id:49,topic:"dia",text:"Haftanın son iki günü (fin de semana) hangileridir?",options:["Viernes y sábado","Sábado y domingo","Jueves y viernes","Domingo y lunes"],answer:1,exp:"<strong>El fin de semana</strong> = hafta sonu = <strong>sábado y domingo</strong>."},
+
+  // EXPRESAR FRECUENCIA (50-53)
+  {id:50,topic:"frec",text:"\"Yo voy al gimnasio tres veces <em>______</em> semana.\"",ctx:"Haftada üç kez",options:["a la","en la","por la","de la"],answer:0,exp:"Sıklık ifadesi: tres veces <strong>a la</strong> semana = haftada üç kez. (Una vez al mes = ayda bir)"},
+  {id:51,topic:"frec",text:"Sıklık sıralamasında en yüksekten en düşüğe doğru hangisi doğrudur?",options:["A veces → Siempre → Nunca","Siempre → A menudo → A veces → Nunca","Nunca → A veces → Siempre","A menudo → Siempre → A veces → Nunca"],answer:1,exp:"Doğru sıralama: <strong>Siempre</strong> (her zaman) → A menudo (sık sık) → A veces (bazen) → <strong>Nunca</strong> (asla)."},
+  {id:52,topic:"frec",text:"\"Pues yo no voy <em>______</em>.\" (Neredeyse hiç gitmiyorum.)",options:["siempre","a menudo","casi nunca","normalmente"],answer:2,exp:"<strong>Casi nunca</strong> = neredeyse hiç. En düşük sıklık ifadesidir (nunca'dan bir adım önce)."},
+  {id:53,topic:"frec",text:"\"<em>______</em> me levanto tarde y como con mi familia.\"",ctx:"Normalde/Genellikle...",options:["Siempre","Nunca","Normalmente","A veces"],answer:2,exp:"<strong>Normalmente</strong> = normalde, genellikle. Alışkanlıkları anlatırken sıkça kullanılır."},
+
+  // PREPOSICIONES de/del/por/a/al (54-55 + extras)
+  {id:54,topic:"prep",text:"Tengo clase de yoga <em>______</em> las siete.",ctx:"Saat yedide yoga dersim var.",options:["a","en","de","por"],answer:0,exp:"Saat belirtirken <strong>a</strong> las + saat kullanılır. A las siete = saat yedide."},
+  {id:55,topic:"prep",text:"Normalmente salgo con mis amigos los sábados <em>______</em> la noche.",ctx:"Cumartesi geceleri arkadaşlarımla çıkarım.",options:["a","en","de","por"],answer:3,exp:"Günün bölümünü belirtirken <strong>por</strong> kullanılır: por la noche = geceleri."}
+];
+
+let shuffledAll=[];
+let answers={};
+let answeredCount=0;
+let timerInterval=null;
+let timeLeft=45*60;
+const TOTAL=60;
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+
+function startTest(){
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('testArea').classList.remove('hidden');
+
+  // Build question order: reading1 first, shuffled grammar, reading2 last
+  const shuffledGrammar=shuffle(grammarQ);
+  shuffledAll=[...lectQ1,...shuffledGrammar,...lectQ2];
+
+  renderTopicBar();
+  renderQuestions();
+  startTimer();
+}
+
+function renderTopicBar(){
+  document.getElementById('topicBar').innerHTML=Object.entries(T).map(([k,t])=>{
+    const c=shuffledAll.filter(q=>q.topic===k).length;
+    if(c===0) return '';
+    return `<span class="topic-tag" style="background:${t.bg};color:${t.color}">${t.name} (${c})</span>`;
+  }).join('');
+}
+
+function renderQuestions(){
+  const c=document.getElementById('questionsContainer');
+  let html='';
+
+  // Reading passage 1
+  html+=`<div class="reading-box">
+    <span class="reading-label">📖 OKUDUĞUNU ANLAMA — PARÇA 1</span>
+    <h3>${reading1.title}</h3>
+    <div class="passage">${reading1.passage}</div>
+    <p style="font-size:11px;color:var(--text-dim)">Aşağıdaki 5 soruyu bu parçaya göre cevaplayın.</p>
+  </div>`;
+
+  shuffledAll.forEach((q,idx)=>{
+    // Insert divider after reading 1 questions
+    if(idx===5){
+      html+=`<div class="section-divider"><div class="line"></div><span>📝 Dilbilgisi Soruları</span></div>`;
+    }
+    // Insert reading 2 before last 5
+    if(idx===55){
+      html+=`<div class="section-divider"><div class="line"></div></div>
+      <div class="reading-box">
+        <span class="reading-label">📖 OKUDUĞUNU ANLAMA — PARÇA 2</span>
+        <h3>${reading2.title}</h3>
+        <div class="passage">${reading2.passage}</div>
+        <p style="font-size:11px;color:var(--text-dim)">Aşağıdaki 5 soruyu bu parçaya göre cevaplayın.</p>
+      </div>`;
+    }
+
+    const t=T[q.topic];
+    html+=`<div class="question-card" id="qcard-${q.id}">
+      <div class="q-header">
+        <div class="q-number">${idx+1}</div>
+        <span class="q-topic" style="background:${t.bg};color:${t.color}">${t.name}</span>
+      </div>
+      ${q.ctx?`<div class="q-ctx">💡 ${q.ctx}</div>`:''}
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.options.map((o,i)=>`<button class="opt-btn" id="opt-${q.id}-${i}" onclick="sel(${q.id},${i})">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}
+      </div>
+      <div id="exp-${q.id}"></div>
+    </div>`;
+  });
+
+  c.innerHTML=html;
+}
+
+function sel(qId,optIdx){
+  if(answers[qId]!==undefined)return;
+  const q=shuffledAll.find(x=>x.id===qId);
+  answers[qId]=optIdx;
+  answeredCount++;
+  const ok=optIdx===q.answer;
+  document.getElementById(`qcard-${qId}`).classList.add(ok?'correct':'wrong');
+  q.options.forEach((_,i)=>{
+    const b=document.getElementById(`opt-${qId}-${i}`);
+    b.disabled=true;
+    if(i===q.answer)b.classList.add('correct-answer');
+    if(i===optIdx&&!ok)b.classList.add('wrong-answer');
+  });
+  document.getElementById(`exp-${qId}`).innerHTML=`<div class="explanation ${ok?'correct-exp':'wrong-exp'}">${ok?'✅':'❌'} ${q.exp}</div>`;
+  updateProgress();
+  if(answeredCount>=TOTAL){
+    document.getElementById('finishBtn').style.display='block';
+    document.getElementById('finishBtn').scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+function updateProgress(){
+  const p=Math.round((answeredCount/TOTAL)*100);
+  document.getElementById('progressText').textContent=`${answeredCount} / ${TOTAL}`;
+  document.getElementById('progressPercent').textContent=`${p}%`;
+  document.getElementById('progressFill').style.width=`${p}%`;
+}
+
+function startTimer(){
+  const el=document.getElementById('timer');
+  timerInterval=setInterval(()=>{
+    timeLeft--;
+    if(timeLeft<=0){clearInterval(timerInterval);finishTest();return}
+    const m=Math.floor(timeLeft/60),s=timeLeft%60;
+    el.textContent=`⏱ ${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+    el.className='timer-box'+(timeLeft<=180?' danger':timeLeft<=420?' warning':'');
+  },1000);
+}
+
+function finishTest(){
+  clearInterval(timerInterval);
+  document.getElementById('testArea').classList.add('hidden');
+  document.getElementById('resultsArea').classList.remove('hidden');
+
+  let correct=0;
+  const ts={};
+  Object.keys(T).forEach(k=>{ts[k]={total:0,correct:0}});
+  shuffledAll.forEach(q=>{
+    ts[q.topic].total++;
+    if(answers[q.id]===q.answer){correct++;ts[q.topic].correct++}
+  });
+
+  const pct=Math.round((correct/TOTAL)*100);
+  const elapsed=(45*60)-timeLeft;
+  const mins=Math.floor(elapsed/60),secs=elapsed%60;
+
+  let grade,gc;
+  if(pct>=90){grade='🏆 Mükemmel!';gc='#d4af37'}
+  else if(pct>=75){grade='🌟 Çok İyi!';gc='#66bb6a'}
+  else if(pct>=60){grade='👍 İyi!';gc='#42a5f5'}
+  else if(pct>=40){grade='📚 Geliştirilmeli';gc='#ffa726'}
+  else{grade='💪 Daha Çok Çalışmalısın';gc='#ef5350'}
+
+  const tHTML=Object.entries(T).map(([k,t])=>{
+    const s=ts[k];if(s.total===0)return '';
+    const p=Math.round((s.correct/s.total)*100);
+    const bc=p>=75?'#66bb6a':p>=50?'#ffa726':'#ef5350';
+    return `<div class="topic-row"><span class="t-name" style="color:${t.color}">${t.name}</span><div class="t-bar"><div class="t-bar-fill" style="width:${p}%;background:${bc}"></div></div><span class="t-score">${s.correct}/${s.total}</span></div>`;
+  }).join('');
+
+  document.getElementById('resultsArea').innerHTML=`
+    <div class="results-card">
+      <div class="score-circle" style="border-color:${gc}">
+        <div class="score-num" style="color:${gc}">${pct}</div>
+        <div class="score-total">/ 100</div>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;color:${gc};font-size:24px;margin-bottom:8px">${grade}</h2>
+      <p style="color:rgba(232,230,225,0.5);font-size:14px">${correct} doğru / ${TOTAL-correct} yanlış / ${TOTAL-answeredCount} boş</p>
+      <div class="results-stats">
+        <div class="stat-item"><div class="stat-val" style="color:#66bb6a">${correct}</div><div class="stat-label">Doğru</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:#ef5350">${TOTAL-correct}</div><div class="stat-label">Yanlış</div></div>
+        <div class="stat-item"><div class="stat-val" style="color:#42a5f5">${mins}:${secs.toString().padStart(2,'0')}</div><div class="stat-label">Süre</div></div>
+      </div>
+      <div class="topic-breakdown"><h3>📊 Konu Bazlı Analiz</h3>${tHTML}</div>
+      <button class="btn-restart" onclick="location.reload()">🔄 Testi Tekrarla</button>
+    </div>`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
